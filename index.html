@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kantin Kampus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginPage" class="login-page">
+    <div class="login-box" id="loginBox">
+        <h1>🍔 Kantin Kampus</h1>
+        <p>Silakan login untuk masuk</p>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="loginError"></p>
+
+        <p class="switch-form">
+            Belum punya akun?
+            <a href="#" onclick="tampilkanRegister(); return false;">Daftar di sini</a>
+        </p>
+    </div>
+
+    <!-- FORM BUAT AKUN -->
+    <div class="login-box" id="registerBox" style="display:none;">
+        <h1>📝 Buat Akun</h1>
+        <p>Daftar sebagai Pembeli</p>
+
+        <input type="text" id="regUsername" placeholder="Username">
+        <input type="password" id="regPassword" placeholder="Password (minimal 4 karakter)">
+        <input type="password" id="regPassword2" placeholder="Ulangi password">
+
+        <button onclick="daftar()">Buat Akun</button>
+
+        <p id="registerError"></p>
+
+        <p class="switch-form">
+            Sudah punya akun?
+            <a href="#" onclick="tampilkanLogin(); return false;">Kembali ke login</a>
+        </p>
+    </div>
+</div>
+
+
+<!-- ================= APLIKASI ================= -->
+<div id="app" style="display:none;">
+
+    <header>
+        <h2>🍔 Kantin Kampus</h2>
+
+        <nav>
+            <!-- Menu Kasir -->
+            <button data-role="kasir" onclick="showPage('kategori')">Kategori</button>
+            <button data-role="kasir" onclick="showPage('produk')">Produk</button>
+            <button data-role="kasir" onclick="showPage('transaksi')">Transaksi</button>
+            <button data-role="kasir" onclick="showPage('riwayat')">Riwayat</button>
+
+            <!-- Menu Pembeli (Hanya Beli) -->
+            <button data-role="pembeli" onclick="showPage('transaksi')">Beli Menu</button>
+            
+            <!-- Menu Pemilik -->
+            <button data-role="pemilik" onclick="showPage('laporan')">Laporan</button>
+            <button data-role="pemilik" onclick="tambahKasir()">+ Tambah Kasir</button>
+            
+            <button onclick="logout()">Logout</button>
+        </nav>
+
+        <div class="user-info">
+            Login sebagai: <b id="namaUser"></b>
+            (<span id="roleUser"></span>)
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ================= KATEGORI ================= -->
+        <section id="kategori" class="page" style="display:none;">
+            <h1>Kelola Kategori</h1>
+
+            <input type="text" id="namaKategori" placeholder="Nama kategori">
+            <button onclick="tambahKategori()">Tambah Kategori</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Kategori</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelKategori"></tbody>
+            </table>
+        </section>
+
+
+        <!-- ================= PRODUK ================= -->
+        <section id="produk" class="page" style="display:none;">
+            <h1>Kelola Produk</h1>
+
+            <input type="text" id="kodeProduk" placeholder="Kode produk">
+            <input type="text" id="namaProduk" placeholder="Nama produk">
+            <select id="kategoriProduk"></select>
+            <input type="number" id="hargaProduk" placeholder="Harga">
+            <input type="number" id="stokProduk" placeholder="Stok">
+
+            <label class="form-label" for="gambarProduk">Foto menu (opsional):</label>
+            <input type="file" id="gambarProduk" accept="image/*">
+
+            <br>
+            <button onclick="tambahProduk()">Tambah Produk</button>
+            <br><br>
+
+            <input type="text" id="cariProduk" placeholder="Cari kode/nama/kategori..." onkeyup="tampilkanProduk()">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Foto</th>
+                        <th>Kode</th>
+                        <th>Nama</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelProduk"></tbody>
+            </table>
+        </section>
+
+
+        <!-- ================= TRANSAKSI (TAMPILAN CARD) ================= -->
+        <section id="transaksi" class="page" style="display:none;">
+            <h1>Transaksi Penjualan</h1>
+
+            <!-- FILTER KATEGORI -->
+            <div class="kategori-filter" id="kategoriFilter"></div>
+
+            <!-- DAFTAR PRODUK (CARD) -->
+            <div class="produk-grid" id="tabelTransaksiProduk"></div>
+
+            <div class="keranjang-container">
+                <div class="keranjang-kiri">
+                    <h2>Keranjang Belanja</h2>
+                    <div class="table-responsive">
+                        <table class="tabel-modern">
+                            <thead>
+                                <tr>
+                                    <th>Produk</th>
+                                    <th>Harga</th>
+                                    <th>Qty</th>
+                                    <th>Subtotal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelKeranjang"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PEMBAYARAN -->
+                <div class="payment-box-modern">
+                    <h3>Ringkasan Pembayaran</h3>
+                    <div class="total-row">
+                        <span>Total Tagihan:</span>
+                        <span id="totalKeranjang" class="total-harga">Rp0</span>
+                    </div>
+
+                    <label for="uangBayar" class="form-label">Uang Diterima (Rp)</label>
+                    <input type="number" id="uangBayar" class="input-bayar" placeholder="Contoh: 50000">
+                    
+                    <button class="btn-bayar-modern" onclick="prosesPembayaran()">
+                        Bayar &amp; Cetak Bukti
+                    </button>
+
+                    <p id="hasilBayar" class="pesan-bayar"></p>
+                    <p id="totalBayar" style="display:none;">Rp0</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= RIWAYAT ================= -->
+        <section id="riwayat" class="page" style="display:none;">
+            <h1>Riwayat Transaksi</h1>
+
+            <input type="text" id="cariTransaksi" placeholder="Cari nomor transaksi..." onkeyup="tampilkanRiwayat()">
+            <input type="date" id="tanggalTransaksi" onchange="tampilkanRiwayat()">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No Transaksi</th>
+                        <th>Tanggal</th>
+                        <th>Kasir</th>
+                        <th>Total</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelRiwayat"></tbody>
+            </table>
+        </section>
+
+
+        <!-- ================= LAPORAN ================= -->
+        <section id="laporan" class="page" style="display:none;">
+            <h1>Rekap Penjualan</h1>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Penjualan Hari Ini</h3>
+                    <p id="laporanHari">Rp0</p>
+                </div>
+                <div class="card">
+                    <h3>Penjualan Bulan Ini</h3>
+                    <p id="laporanBulan">Rp0</p>
+                </div>
+                <div class="card">
+                    <h3>Total Pendapatan</h3>
+                    <p id="laporanTotal">Rp0</p>
+                </div>
+            </div>
+
+            <button class="btn-bahaya" onclick="resetPenjualan()">Reset Data Penjualan</button>
+
+            <h2>Pendapatan Per Hari</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Jumlah Transaksi</th>
+                        <th>Pendapatan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelPerHari"></tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="2">Total Pendapatan</th>
+                        <th id="footTotalPerHari">Rp0</th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <h2>Detail Penjualan</h2>
+            <label for="filterLaporan">Cek per tanggal:</label>
+            <input type="date" id="filterLaporan" onchange="tampilkanLaporan()">
+            <button onclick="resetFilterLaporan()">Tampilkan Semua</button>
+
+            <p id="ringkasanFilter"></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No Transaksi</th>
+                        <th>Tanggal</th>
+                        <th>Kasir</th>
+                        <th>Produk</th>
+                        <th>Jumlah</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelLaporan"></tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+
+<!-- ================= DIALOG FORM ================= -->
+<div id="formModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div id="formIsi"></div>
+        <div class="struk-aksi">
+            <button id="formSimpanBtn" onclick="submitForm()">Simpan</button>
+            <button class="btn-batal" onclick="tutupForm()">Batal</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= BUKTI TRANSAKSI ================= -->
+<div id="strukModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div id="strukIsi"></div>
+        <div class="struk-aksi">
+            <button onclick="cetakStruk()">Cetak</button>
+            <button onclick="tutupStruk()">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

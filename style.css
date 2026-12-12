@@ -1,0 +1,561 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* LOGIN */
+.login-page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background-color: white;
+    width: 350px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #aaa;
+    text-align: center;
+}
+
+.login-box h1 {
+    color: #16834b;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #16834b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#loginError,
+#registerError {
+    color: red;
+}
+
+#registerError.sukses,
+#loginError.sukses {
+    color: #16834b;
+}
+
+.switch-form {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.switch-form a {
+    color: #16834b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.switch-form a:hover {
+    text-decoration: underline;
+}
+
+/* HEADER */
+header {
+    background-color: #16834b;
+    color: white;
+    padding: 15px 25px;
+}
+
+header h2 {
+    display: inline-block;
+    margin-right: 30px;
+}
+
+nav {
+    display: inline-block;
+}
+
+nav button {
+    background-color: white;
+    color: #16834b;
+    border: none;
+    padding: 8px 12px;
+    margin: 3px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* CONTENT */
+main {
+    padding: 25px;
+}
+
+.page {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* CARD */
+.cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #e8f7ef;
+    padding: 20px;
+    width: 220px;
+    border-radius: 10px;
+}
+
+.card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #16834b;
+}
+
+/* INPUT */
+input,
+select {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* BUTTON */
+button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 5px;
+    background-color: #16834b;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #106638;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #16834b;
+    color: white;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+/* TOMBOL BAHAYA */
+.btn-bahaya {
+    background-color: #c0392b;
+    margin-top: 15px;
+}
+
+.btn-bahaya:hover {
+    background-color: #962d22;
+}
+
+/* INFO USER */
+.user-info {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* BUKTI TRANSAKSI */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background-color: white;
+    width: 360px;
+    max-width: 95%;
+    max-height: 95vh;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.struk {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+}
+
+.struk h3,
+.struk-sub {
+    text-align: center;
+    margin: 4px 0;
+}
+
+.struk p {
+    margin: 3px 0;
+}
+
+.struk hr {
+    border: none;
+    border-top: 1px dashed #333;
+    margin: 8px 0;
+}
+
+.struk-tabel {
+    margin-top: 0;
+}
+
+.struk-tabel td {
+    border: none;
+    padding: 3px 2px;
+    text-align: right;
+}
+
+.struk-tabel td.kiri {
+    text-align: left;
+}
+
+.struk-aksi {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #strukModal,
+    #strukModal * {
+        visibility: visible;
+    }
+
+    #strukModal {
+        position: absolute;
+        background: none;
+    }
+
+    .modal-content {
+        box-shadow: none;
+        width: 100%;
+    }
+
+    .struk-aksi {
+        display: none;
+    }
+}
+
+/* DIALOG FORM */
+.form-label {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.form-input {
+    width: 100%;
+    margin: 5px 0;
+}
+
+.form-error {
+    color: #c0392b;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.btn-batal {
+    background-color: #7f8c8d;
+}
+
+.btn-batal:hover {
+    background-color: #636e6f;
+}
+
+/* PESAN MELAYANG */
+#notifBox {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    z-index: 200;
+    max-width: 90%;
+    text-align: center;
+}
+
+/* FOTO PRODUK */
+.foto-produk {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+}
+
+.foto-kosong {
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    font-size: 30px;
+    background-color: #e8f7ef;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   TAMPILAN MODERN PEMBELI (CARD & KATEGORI)
+   ========================================== */
+.kategori-filter {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.btn-kategori {
+    background-color: #e8f7ef;
+    color: #16834b;
+    border: 1px solid #16834b;
+    padding: 8px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn-kategori.aktif,
+.btn-kategori:hover {
+    background-color: #16834b;
+    color: white;
+}
+
+.produk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kartu-produk {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.kartu-produk:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.kartu-gambar {
+    width: 100%;
+    height: 120px;
+    background: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.kartu-gambar img,
+.kartu-gambar .foto-kosong {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 0;
+    font-size: 40px;
+    line-height: 120px;
+}
+
+.kartu-detail {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.kartu-detail h4 {
+    margin: 0 0 5px 0;
+    font-size: 15px;
+}
+
+.kartu-kategori {
+    font-size: 12px;
+    color: #888;
+    margin: 0 0 10px 0;
+}
+
+.kartu-harga {
+    font-size: 16px;
+    font-weight: bold;
+    color: #16834b;
+    margin: 0 0 5px 0;
+}
+
+.kartu-stok {
+    font-size: 12px;
+    color: #666;
+    margin: 0 0 15px 0;
+}
+
+.btn-tambah-keranjang {
+    margin-top: auto;
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.btn-tambah-keranjang:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.keranjang-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .keranjang-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.tabel-modern th {
+    background-color: #16834b;
+    color: white;
+    padding: 10px;
+}
+
+.tabel-modern td {
+    vertical-align: middle;
+    padding: 10px;
+}
+
+.payment-box-modern {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 20px;
+}
+
+.payment-box-modern h3 {
+    margin-top: 0;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.total-harga {
+    font-size: 22px;
+    font-weight: bold;
+    color: #16834b;
+}
+
+.input-bayar {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.btn-bayar-modern {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.pesan-bayar {
+    color: #c0392b;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    header h2 {
+        display: block;
+    }
+
+    nav {
+        display: block;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
